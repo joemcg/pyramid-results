@@ -307,3 +307,23 @@ test("sessionReport: per machine in the person's order, status from the plan, co
   assert.equal(C.sessionReport({ name: "Z", paces: p.paces }, 2, rows), null);
   assert.deepEqual(C.sessionSummary([r]), { people: 1, on: 1, above: 1, below: 1, machines: 3, held: 2, pairs: 3 });
 });
+
+test("blockMakeup describes a two-set week's block", () => {
+  assert.deepEqual(C.blockMakeup(2), { block: "4:00", target: "2:00", recovery: "2:00" });
+  assert.deepEqual(C.blockMakeup(3), { block: "4:30", target: "2:30", recovery: "2:00" });
+  assert.deepEqual(C.blockMakeup(5), { block: "4:00", target: "2:30", recovery: "1:30" });
+  assert.equal(C.blockMakeup(7), null);
+  assert.equal(C.blockMakeup(1), null);
+});
+
+test("loggedEntries turns one person's rows into entry values, later rows winning", () => {
+  const rows = [
+    { name: "A", set: 1, machine: "row", calories: 70, comment: "" },
+    { name: "B", set: 1, machine: "row", calories: 50, comment: "" },
+    { name: "A", set: 2, machine: "ski", calories: null, comment: "cramp" },
+    { name: "A", set: 1, machine: "row", calories: 72, comment: "re-saved" }
+  ];
+  assert.deepEqual(C.loggedEntries(rows, "A"), { "1-row": { calories: "72", comment: "re-saved" }, "2-ski": { calories: "", comment: "cramp" } });
+  assert.equal(C.loggedEntries(rows, "Z"), null);
+  assert.equal(C.loggedEntries(undefined, "A"), null);
+});
