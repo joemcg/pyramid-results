@@ -31,8 +31,10 @@ Joe wants every cycle session's results saved in one place so the group's progre
 - [x] Given the save fails (no signal, script error), when she taps Save, then the card says it was not saved, her entries stay on screen, and Save can be tapped again.
 - [x] Given she reloads the page before saving, when the tab opens again, then her unsaved entries are still there (kept in this phone's storage until a save succeeds).
 - [x] Given she saves the same section twice, when the Sheet is read, then both rows are present; analysis takes the latest by received time.
-- [x] Given week 3 or later, when Lindsay taps "Log last week's session instead" under Save, then the card switches to the previous week's blocks, headed with that week and "last week", and Save records rows for that week. Unsaved entries are kept per week.
-- [x] Given week 8 (card hidden), when Lindsay's tab opens, then the "Log last week's session" link is still shown and opens week 7. In week 2 there is no link (week 1 was the test).
+- [x] Given week 3 or later, when Lindsay's tab opens, then below this week's card is a "Week N, last week" section with the previous week's entry boxes, and Save records rows for that week. Unsaved entries are kept per week. (Changed 2026-11-30; was a "Log last week's session instead" link that swapped the card.)
+- [x] Given Lindsay already logged last week (her rows are in the `sessions` snapshot, or this phone saved it), when her tab opens, then that section is collapsed, headed "Logged", and its boxes hold her logged calories and comments; Save stays off until she changes a box, and saving again sends every filled section. Given she has not logged it, the section is open and empty. An unsaved draft on the phone wins over the snapshot.
+- [x] Given the current week's rows are in the snapshot, then this week's boxes are filled from them the same way.
+- [x] Given week 8 (card hidden), when Lindsay's tab opens, then the week 7 last-week section is still shown. In week 2 there is none (week 1 was the test).
 - [x] Given the script receives a name not in the roster, a week outside 2 to 7, or a set or machine that week does not have, then it rejects the request and appends nothing.
 
 ## Test plan
@@ -54,7 +56,7 @@ Joe wants every cycle session's results saved in one place so the group's progre
 
 ## Decisions (2026-11-23)
 - A section's calories are the whole block on that machine, recovery included: what the monitor shows at the end (4 minutes in week 2). Boxes are labelled with the block length, for example "Set 1, 4:00 total".
-- Catch-up: a "Log last week's session instead" link under Save; only the previous week, nothing further back.
+- Catch-up: a last-week section under this week's card; only the previous week, nothing further back.
 
 ## Open questions
 - None.

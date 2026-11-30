@@ -293,6 +293,28 @@
     }
     return { lo: lo * f / 60, hi: hi * f / 60, mid: (lo + hi) * f / 120 };
   }
+  // What a two-set week's block is made of, for describing it: block length and its target and recovery time.
+  function fmtMins(m) { var s = Math.round(m * 60); return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
+  function blockMakeup(week) {
+    var w = PROGRAMME.filter(function (x) { return x.week === week && x.session && x.session.parts; })[0];
+    if (!w) return null;
+    var t = 0, r = 0;
+    parseParts(w.session.parts).forEach(function (pt) { if (pt.kind === "target") t += partMinutes(pt.time); else r += partMinutes(pt.time); });
+    return { block: w.session.sections[0].block, target: fmtMins(t), recovery: fmtMins(r) };
+  }
+
+  // One person's logged rows for a week as entry-box values: { "<set>-<machine>": { calories, comment } }.
+  // Later rows win, as a re-save does in the Sheet. null if they logged nothing.
+  function loggedEntries(rows, name) {
+    var out = null;
+    (rows || []).forEach(function (r) {
+      if (r.name !== name) return;
+      out = out || {};
+      out[r.set + "-" + r.machine] = { calories: r.calories == null ? "" : String(r.calories), comment: String(r.comment || "") };
+    });
+    return out;
+  }
+
   function planStatus(cal, plan) { return cal < plan.lo ? "below" : cal > plan.hi ? "above" : "on"; }
 
   // One person's logged session against their plan, machines in the order they use them.
@@ -386,7 +408,7 @@
     machineOrder: machineOrder, mixSegments: mixSegments, groupOrder: groupOrder, tabOrder: tabOrder, paceRows: paceRows, paceGoals: paceGoals, kick: kick, shares: shares,
     groupMedianShares: groupMedianShares, balance: balance, targets: targets,
     improvement: improvement, improvementRanking: improvementRanking,
-    programme: programme, sectionPlan: sectionPlan, sessionReport: sessionReport, sessionSummary: sessionSummary, sessionWeek: sessionWeek, session: session, sessionSteps: sessionSteps, parseCalories: parseCalories, buildPayload: buildPayload, programmeMinutes: programmeMinutes, programmeScaleMax: programmeScaleMax, routeFromHash: routeFromHash,
+    programme: programme, sectionPlan: sectionPlan, blockMakeup: blockMakeup, loggedEntries: loggedEntries, sessionReport: sessionReport, sessionSummary: sessionSummary, sessionWeek: sessionWeek, session: session, sessionSteps: sessionSteps, parseCalories: parseCalories, buildPayload: buildPayload, programmeMinutes: programmeMinutes, programmeScaleMax: programmeScaleMax, routeFromHash: routeFromHash,
     pctWhole: pctWhole, signed: signed, signedExact: signedExact,
     kickInsight: kickInsight, balanceInsight: balanceInsight
   };

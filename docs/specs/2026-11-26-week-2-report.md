@@ -7,7 +7,7 @@ Joe wants the results people logged for a cycle session shown back on the page a
 
 ## Approach
 - Results are copied from the "Pyramid Session Results" Sheet into `data/scores.js` under `sessions`, one row per section, as a snapshot. The page stays static; it does not read the Sheet live.
-- The plan for a section comes from the person's paces: its target minutes at target pace plus its recovery minutes at recovery pace (`sectionPlan`). Week 2 is 2 minutes of each per 4-minute block. Echo watts convert at 3 cal/hr per watt, as for the pace goals. A tough minute has no plan.
+- The plan for a section comes from the person's paces: its target minutes at target pace plus its recovery minutes at recovery pace (`sectionPlan`). Week 2 is 2 minutes of each per 4-minute block; week 3 is 2:30 target and 2:00 recovery per 4:30 block. The report's descriptions take the block make-up from `PROGRAMME` (`blockMakeup`). Echo watts convert at 3 cal/hr per watt, as for the pace goals. A tough minute has no plan.
 - A section is "on plan" inside that range, "over" or "under" outside it. A machine's status and its "vs plan" figure use both sets together against the plan midpoint.
 - Written notes (group and per person) live with the session data, so they can be edited without touching code.
 

@@ -255,19 +255,37 @@
     }).join("");
     var full = '<details class="full"><summary>Full workout, step by step</summary><div class="steps">' + steps + "</div></details>";
     // Entry sits below all three blocks, so it never pushes the next machine's ranges off screen.
-    var log = "";
-    if (canEnter(view)) {
-      log = '<details class="log"' + (view.lastWeek ? " open" : "") + '><summary>Log your results<span class="ls"></span></summary>' + rows.map(function (r) {
-        return '<div class="lg ' + r.machine + '"><h4>' + r.name + "</h4>" + ses.sections.map(function (x) {
-          var key = x.set + "-" + r.machine, id = "in-" + p.slug + "-" + view.week + "-" + key;
-          var name = ses.sets === 1 ? x.label.replace(/, .*$/, "") : x.label;
-          return '<div class="en"><label for="' + id + '">' + esc(name) + ", " + x.block + ' total</label>' +
-            '<input id="' + id + '" class="cal" data-key="' + key + '" data-field="calories" inputmode="numeric" autocomplete="off" placeholder="cal">' +
-            '<input class="cm" data-key="' + key + '" data-field="comment" maxlength="280" autocomplete="off" placeholder="Comment (optional)" aria-label="' + esc(name) + " comment, " + r.name + '"></div>';
-        }).join("") + "</div>";
-      }).join("") + '<div class="sv"><button type="button" class="save">Save</button><p class="st" role="status" aria-live="polite"></p></div></details>';
-    }
-    return '<section class="lcd ses" aria-label="' + esc(head) + '"><h2>' + esc(head) + '</h2><p class="pat">' + esc(ses.pattern) + '</p><p class="foot">' + esc(sub) + ".</p>" + full + blocks + log + "</section>";
+    var log = canEnter(view) ? '<details class="log"><summary>Log your results<span class="ls"></span></summary>' + logFields(p, ses, rows, view.week) + "</details>" : "";
+    return '<section class="lcd ses now" aria-label="' + esc(head) + '"><h2>' + esc(head) + '</h2><p class="pat">' + esc(ses.pattern) + '</p><p class="foot">' + esc(sub) + ".</p>" + full + blocks + log + "</section>";
+  }
+
+  // Calories and comment boxes per machine and section, then Save.
+  function logFields(p, ses, rows, week) {
+    return rows.map(function (r) {
+      return '<div class="lg ' + r.machine + '"><h4>' + r.name + "</h4>" + ses.sections.map(function (x) {
+        var key = x.set + "-" + r.machine, id = "in-" + p.slug + "-" + week + "-" + key;
+        var name = ses.sets === 1 ? x.label.replace(/, .*$/, "") : x.label;
+        return '<div class="en"><label for="' + id + '">' + esc(name) + ", " + x.block + ' total</label>' +
+          '<input id="' + id + '" class="cal" data-key="' + key + '" data-field="calories" inputmode="numeric" autocomplete="off" placeholder="cal">' +
+          '<input class="cm" data-key="' + key + '" data-field="comment" maxlength="280" autocomplete="off" placeholder="Comment (optional)" aria-label="' + esc(name) + " comment, " + r.name + '"></div>';
+      }).join("") + "</div>";
+    }).join("") + '<div class="sv"><button type="button" class="save">Save</button><p class="st" role="status" aria-live="polite"></p></div>';
+  }
+
+  // Rows already in the results snapshot for one person and week, as entry values; null if none.
+  function sheetEntries(p, week) {
+    var ses = (D.sessions || []).filter(function (x) { return x.week === week; })[0];
+    return ses ? C.loggedEntries(ses.rows, p.name) : null;
+  }
+
+  // Last week's log under this week's card: collapsed once the person has logged it, open until then.
+  function lastWeekBlock(p, view) {
+    var ses = C.session(view.week), rows = C.paceRows(p.raw);
+    if (!ses || !rows || !rows.length) return "";
+    var done = !!sheetEntries(p, view.week) || !!store("pyramid-saved:" + p.slug + ":" + view.week);
+    var head = "Week " + view.week + ", last week";
+    return '<section class="lcd ses prev" aria-label="' + esc(head) + '"><details class="log"' + (done ? "" : " open") + "><summary>" + esc(head) + '<span class="ls"></span></summary>' +
+      '<p class="pat">' + esc(ses.pattern) + "</p>" + logFields(p, ses, rows, view.week) + "</details></section>";
   }
 
   // Browser storage is a convenience: every call may throw (private browsing) and the card still works.
@@ -277,40 +295,40 @@
   }
   function hhmm(d) { return (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(); }
 
-  // Renders and wires one person's session box; view switches between this week and last week.
+  // Renders and wires one person's session box: this week's card, then last week's log below it.
   function mountSession(p, box) {
-    var lw = null;
-    function render(view) {
-      lw = RESULTS_URL ? lastWeekView(nowView) : null;
-      var card = sessionBlock(p, view);
-      var link = "";
-      if (lw && !view.lastWeek) link = '<button type="button" class="lnk" data-go="last">Log last week\'s session instead</button>';
-      if (view.lastWeek) link = '<button type="button" class="lnk" data-go="now">Back to this week</button>';
-      box.innerHTML = card ? card.replace(/<\/section>$/, link ? '<p class="sw">' + link + "</p></section>" : "</section>") : (link ? '<section class="lcd ses"><p class="sw">' + link + "</p></section>" : "");
-      var go = box.querySelector(".lnk");
-      if (go) go.addEventListener("click", function () { render(go.getAttribute("data-go") === "last" ? lw : nowView); var b = box.querySelector(".lnk"); if (b) b.focus(); });
-      if (card && canEnter(view)) wire(view);
+    function render() {
+      var lw = RESULTS_URL ? lastWeekView(nowView) : null;
+      box.innerHTML = sessionBlock(p, nowView) + (lw ? lastWeekBlock(p, lw) : "");
+      var now = box.querySelector("section.ses.now"), prev = box.querySelector("section.ses.prev");
+      if (now && canEnter(nowView)) wire(now, nowView);
+      if (prev) wire(prev, lw);
     }
-    function wire(view) {
+    function wire(el, view) {
       var draftKey = "pyramid-draft:" + p.slug + ":" + view.week, savedKey = "pyramid-saved:" + p.slug + ":" + view.week;
-      var inputs = Array.prototype.slice.call(box.querySelectorAll("input[data-key]"));
-      var btn = box.querySelector(".save"), st = box.querySelector(".st"), busy = false, memSaved = null;
-      var logEl = box.querySelector("details.log"), ls = box.querySelector(".ls");
+      var inputs = Array.prototype.slice.call(el.querySelectorAll("input[data-key]"));
+      var btn = el.querySelector(".save"), st = el.querySelector(".st"), busy = false, memSaved = null;
+      var logEl = el.querySelector("details.log"), ls = el.querySelector(".ls");
       function entries() {
         var e = {};
         inputs.forEach(function (i) { var k = i.getAttribute("data-key"); e[k] = e[k] || { calories: "", comment: "" }; e[k][i.getAttribute("data-field")] = i.value; });
         return e;
       }
+      function fill(src) { inputs.forEach(function (i) { var d = src[i.getAttribute("data-key")]; i.value = d ? d[i.getAttribute("data-field")] || "" : ""; }); }
       function refresh() {
         var saved = store(savedKey) || memSaved, dirty = !saved || saved.entries !== JSON.stringify(entries());
         btn.disabled = busy || !dirty;
-        if (!busy && saved && !dirty) st.textContent = "Saved " + saved.time;
-        else if (!busy && saved && dirty) st.textContent = "Changed since you saved at " + saved.time + ".";
+        var when = saved && saved.time ? "Saved " + saved.time : "Logged";
+        if (!busy && saved && !dirty) st.textContent = saved.time ? when : "Logged in the results. Change a box and Save to correct it.";
+        else if (!busy && saved && dirty) st.textContent = saved.time ? "Changed since you saved at " + saved.time + "." : "Changed since it was logged.";
         var hasEntries = inputs.some(function (i) { return i.value.trim() !== ""; });
-        ls.textContent = saved && !dirty ? "Saved " + saved.time : hasEntries ? "Not saved yet" : "";
+        ls.textContent = saved && !dirty ? when : hasEntries ? "Not saved yet" : "";
       }
+      // Results already in the snapshot fill the boxes and count as saved; this phone's unsaved draft wins over them.
+      var logged = sheetEntries(p, view.week);
+      if (logged) { fill(logged); memSaved = { time: null, entries: JSON.stringify(entries()) }; }
       var draft = store(draftKey);
-      if (draft) inputs.forEach(function (i) { var d = draft[i.getAttribute("data-key")]; if (d) i.value = d[i.getAttribute("data-field")] || ""; });
+      if (draft) fill(draft);
       if (draft && inputs.some(function (i) { return i.value.trim() !== ""; })) {
         var was = store(savedKey) || memSaved;
         if (!was || was.entries !== JSON.stringify(entries())) logEl.open = true;
@@ -349,8 +367,8 @@
       });
       refresh();
     }
-    onWeekChange.push(function () { render(nowView); });
-    render(nowView);
+    onWeekChange.push(render);
+    render();
   }
 
   function personPanel(p) {
@@ -487,17 +505,18 @@
   function reportPanel(ses) {
     var reports = sessionReports(ses), sum = C.sessionSummary(reports);
     var w = C.programme().filter(function (x) { return x.week === ses.week; })[0];
+    var mk = C.blockMakeup(ses.week) || { block: "", target: "", recovery: "" };
     var d = ses.date.split("-").map(Number), when = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     var missing = D.people.filter(function (p) { return !reports.some(function (r) { return r.name === p.name; }); }).map(function (p) { return p.name; });
     var stats = '<div class="tr rs"><div><span class="v">' + sum.people + '</span><span class="l">logged</span></div>' +
       '<div><span class="v">' + sum.on + '</span><span class="l">on plan</span></div><div><span class="v">' + sum.above + '</span><span class="l">over plan</span></div>' +
       '<div><span class="v">' + sum.held + "/" + sum.pairs + '</span><span class="l">set 2 ≥ set 1</span></div></div>';
-    return '<section class="lcd"><h2>Week ' + ses.week + " results</h2><p>Logged up to " + esc(when) + ". " + esc(w ? w.session.pattern : "") + ', 2 sets.</p>' + stats +
-      '<p class="foot">Each 4-minute block is 2 minutes at target pace and 2 at recovery pace, so each person\'s plan for a block is a calorie range from their own paces. Counts are per machine, ' + sum.machines + " in all." +
+    return '<section class="lcd"><h2>Week ' + ses.week + " results</h2><p>Logged up to " + esc(when) + ". " + esc(w ? w.session.pattern : "") + ", " + (w ? w.session.sets : 2) + ' sets.</p>' + stats +
+      '<p class="foot">Each ' + mk.block + " block is " + mk.target + " at target pace and " + mk.recovery + ' at recovery pace, so each person\'s plan for a block is a calorie range from their own paces. Counts are per machine, ' + sum.machines + " in all." +
       (missing.length ? " Not logged yet: " + esc(missing.join(", ")) + "." : "") + "</p></section>" +
       '<section class="lcd"><h2>Against the plan</h2><div class="scope">' + planChart(reports) + '</div><p class="foot">Grey band: the plan range for one block. Right: the average of both sets against the middle of the plan.</p></section>' +
       (ses.notes && ses.notes.group ? '<section class="lcd"><h2>What stands out</h2><ul class="ko">' + ses.notes.group.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></section>" : "") +
-      '<section class="lcd"><h2>By person</h2>' + reports.map(function (r) { return reportCard(r, ses); }).join("") + '<p class="foot">Calories per 4-minute block. Plan: the range from 2 minutes at target pace plus 2 at recovery pace.</p></section>';
+      '<section class="lcd"><h2>By person</h2>' + reports.map(function (r) { return reportCard(r, ses); }).join("") + '<p class="foot">Calories per ' + mk.block + " block. Plan: the range from " + mk.target + " at target pace plus " + mk.recovery + ' at recovery pace.</p></section>';
   }
 
   // ---------- tabs ----------
