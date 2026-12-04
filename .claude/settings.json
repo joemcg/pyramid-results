@@ -1,0 +1,8 @@
+{
+  "extraKnownMarketplaces": {
+    "joemcg-mods": { "source": { "source": "github", "repo": "joemcg/claude-code-mods" } }
+  },
+  "enabledPlugins": {
+    "harness-steps@joemcg-mods": true
+  }
+}
