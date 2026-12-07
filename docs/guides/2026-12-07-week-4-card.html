@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Week 4 shareable card. Rendered to week-4-card.png with Playwright (1400px wide, 2x). -->
+<html><head><meta charset="utf-8"><style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; background: #fff; width: 1400px; }
+  .card { background: #141416; border-radius: 40px; margin: 24px; padding: 52px 60px 48px; color: #f2f2f4; }
+  h1 { font-size: 52px; letter-spacing: .5px; }
+  .dashes { margin: 16px 0 18px; }
+  .dash { display: inline-block; width: 52px; height: 8px; border-radius: 4px; margin-right: 10px; }
+  .sub { color: #b9b9c0; font-size: 26px; line-height: 1.45; margin-bottom: 30px; }
+  .blue { color: #5b9bd9; } .green { color: #4caf6e; } .orange { color: #e8833a; }
+  .flow { display: flex; gap: 8px; margin-bottom: 14px; }
+  .seg { border-radius: 12px; padding: 16px 0 14px; text-align: center; font-size: 22px; font-weight: bold; }
+  .t { background: #e05a4f; color: #fff; flex: 3; } .r { background: #34343a; color: #d6d6db; flex: 2; }
+  .rules { display: flex; gap: 18px; margin-bottom: 8px; }
+  .rules div { flex: 1; background: #232326; border-radius: 18px; padding: 18px 20px; font-size: 22px; color: #d6d6db; line-height: 1.4; }
+  .rules b { color: #fff; font-size: 26px; display: block; margin-bottom: 2px; }
+  .seclbl { color: #9a9aa2; font-size: 22px; margin: 30px 0 4px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 25px; padding: 12px 8px; border-bottom: 2px solid #3a3a3f; text-align: center; }
+  th.name { text-align: left; }
+  td { text-align: center; padding: 14px 8px 12px; border-bottom: 1px solid #2c2c30; }
+  td.name { text-align: left; font-size: 28px; font-weight: bold; }
+  td.name .o { display: block; font-size: 18px; font-weight: normal; color: #9a9aa2; margin-top: 4px; }
+  .plan { font-size: 31px; font-weight: bold; }
+  .m { color: #9a9aa2; font-size: 19px; margin-top: 3px; }
+  .hot { color: #f0b54a; }
+  .take p { font-size: 24px; line-height: 1.5; margin-top: 14px; }
+  .foot { color: #9a9aa2; font-size: 20px; margin-top: 26px; line-height: 1.45; }
+</style></head><body>
+<div class="card">
+<h1>Pyramid — week 4</h1>
+<div class="dashes"><span class="dash" style="background:#e8833a"></span><span class="dash" style="background:#4caf6e"></span><span class="dash" style="background:#5b9bd9"></span></div>
+<div class="sub">Both target pieces are now 1:30 · 2 sets · about 38 min<br>Week 3: 9 of 21 machines on plan, 12 over, none under, nobody faded</div>
+
+<div class="seclbl" style="margin-top:0">Each machine, a 5:00 block</div>
+<div class="flow"><div class="seg t">1:30 target</div><div class="seg r">1:00 recovery</div><div class="seg t">1:30 target</div><div class="seg r">1:00 recovery</div></div>
+<div class="rules">
+  <div><b>1:00</b>rest between machines</div>
+  <div><b>4:00</b>rest between sets</div>
+  <div><b>Recovery = easy</b>stay inside your recovery range</div>
+  <div><b>Set 2 = set 1</b>within a calorie or two</div>
+</div>
+
+<div class="seclbl">Week 4 plan · calories per 5:00 block · small: what you did in week 3 (4:30 block)</div>
+<table>
+  <tr><th class="name"></th><th class="orange">Echo</th><th class="green">Row</th><th class="blue">Ski</th></tr>
+  <tr><td class="name">Jay<span class="o">Echo · Row · Ski</span></td><td><div class="plan">68–75</div><div class="m">wk 3: 68 / 68</div></td><td><div class="plan">74–82</div><div class="m">wk 3: 74 / 74</div></td><td><div class="plan">70–78</div><div class="m">wk 3: 70 / 70</div></td></tr>
+  <tr><td class="name">Jo<span class="o">Ski · Echo · Row</span></td><td><div class="plan">46–51</div><div class="m">wk 3: 49 / 47</div></td><td><div class="plan">57–63</div><div class="m hot">wk 3: 64 / 64</div></td><td><div class="plan">48–53</div><div class="m">wk 3: 50 / 51</div></td></tr>
+  <tr><td class="name">Julie<span class="o">Row · Ski · Echo</span></td><td><div class="plan">34–38</div><div class="m">wk 3: 33 / 34</div></td><td><div class="plan">59–65</div><div class="m">wk 3: 55 / 56</div></td><td><div class="plan">49–54</div><div class="m">wk 3: 51 / 51</div></td></tr>
+  <tr><td class="name">Lindsay<span class="o">Ski · Echo · Row</span></td><td><div class="plan">49–54</div><div class="m">wk 3: 45 / 45</div></td><td><div class="plan">70–77</div><div class="m">wk 3: 63 / 65</div></td><td><div class="plan">60–66</div><div class="m">wk 3: 56 / 57</div></td></tr>
+  <tr><td class="name">Matt<span class="o">Row · Ski · Echo</span></td><td><div class="plan">50–56</div><div class="m">wk 3: 50 / 51</div></td><td><div class="plan">93–102</div><div class="m">wk 3: 87 / 86</div></td><td><div class="plan">65–72</div><div class="m hot">wk 3: 72 / 73</div></td></tr>
+  <tr><td class="name">Rich<span class="o">Echo · Row · Ski</span></td><td><div class="plan">61–68</div><div class="m">wk 3: 59 / 59</div></td><td><div class="plan">67–74</div><div class="m hot">wk 3: 71 / 71</div></td><td><div class="plan">57–63</div><div class="m hot">wk 3: 57 / 63</div></td></tr>
+  <tr><td class="name">Sanna<span class="o">Echo · Row · Ski</span></td><td><div class="plan">35–39</div><div class="m">wk 3: 32 / 32</div></td><td><div class="plan">52–58</div><div class="m">wk 3: 50 / 50</div></td><td><div class="plan">47–53</div><div class="m">wk 3: 47 / 46</div></td></tr>
+</table>
+<div class="foot"><span class="hot">Amber</span>: last week's shorter block already reached this week's plan, so hold your paces rather than chase calories.</div>
+
+<div class="seclbl" style="margin-top:30px">One thing each</div>
+<div class="take">
+  <p><b>Jay</b> — 7–8% over everywhere with identical sets. Same evenness; keep <span class="green">Row</span> and <span class="blue">Ski</span> recovery inside the range.</p>
+  <p><b>Jo</b> — <span class="green">Row</span> is already past this week's plan: hold 775–849 target, 554–627 recovery. Start the <span class="orange">Echo</span> at the bottom of 218–239 W.</p>
+  <p><b>Julie</b> — <span class="green">Row</span> now on plan. Keep <span class="blue">Ski</span> recovery properly slow (473–536) and it lands on plan too.</p>
+  <p><b>Lindsay</b> — on plan everywhere, two weeks running. Same paces; room to sit mid-range on the <span class="green">Row</span>.</p>
+  <p><b>Matt</b> — <span class="green">Row</span> on plan again. Pull <span class="blue">Ski</span> recovery back into 626–709; the top of the <span class="orange">Echo</span> range is fair game.</p>
+  <p><b>Rich</b> — <span class="orange">Echo</span> on plan. Bring <span class="green">Row</span> recovery down from ~800 into 648–734, and make <span class="blue">Ski</span> set 2 match set 1.</p>
+  <p><b>Sanna</b> — on plan everywhere, two weeks running. Same paces; start the <span class="blue">Ski</span> mid-range, not at the top.</p>
+</div>
+<div class="foot">Anto, Joe and Joel: same session, plan on your tab of the results page. Log both sets there.</div>
+</div>
+</body></html>
