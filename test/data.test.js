@@ -121,3 +121,13 @@ test("week 3 of 2026-12-04 (Sheet plus Sanna's and Lindsay's boards): seven peop
   for (const n of ["Sanna", "Lindsay"]) assert.deepEqual(reports.find((r) => r.name === n).machines.map((m) => m.status), ["on", "on", "on"], n);
   assert.deepEqual(C.sessionSummary(reports), { people: 7, on: 9, above: 12, below: 0, machines: 21, held: 18, pairs: 21 });
 });
+
+test("Jo uses the machines Bike (Echo), Row, Ski from week 4; week 1 test and weeks 2 and 3 unchanged", () => {
+  const jo = DATA.people.find((p) => p.name === "Jo");
+  assert.deepEqual(jo.tests.week1.order, ["ski", "echo", "row"]);
+  assert.deepEqual(C.sessionOrder(jo, 3), ["ski", "echo", "row"]);
+  assert.deepEqual(C.sessionOrder(jo, 4), ["echo", "row", "ski"]);
+  for (const ses of DATA.sessions.filter((s) => s.week < 4)) {
+    assert.deepEqual(C.sessionReport(jo, ses.week, ses.rows).machines.map((m) => m.machine), ["ski", "echo", "row"], `week ${ses.week} report`);
+  }
+});
