@@ -191,7 +191,7 @@ globalThis.PYRAMID = {
         { name: "Julie", set: 2, machine: "ski", calories: 58, comment: "", from: "board" },
         { name: "Julie", set: 1, machine: "echo", calories: 44, comment: "", from: "board" },
         { name: "Julie", set: 2, machine: "echo", calories: 44, comment: "", from: "board" },
-        { name: "Joe", set: 1, machine: "row", calories: 62, comment: "Cut short", from: "board" },
+        { name: "Joe", set: 1, machine: "row", calories: 62, comment: "Stopped part way through this set", from: "board" },
         { name: "Joe", set: 2, machine: "row", calories: 90, comment: "", from: "board" },
         { name: "Joe", set: 1, machine: "ski", calories: 75, comment: "", from: "board" },
         { name: "Joe", set: 2, machine: "ski", calories: 76, comment: "", from: "board" },
@@ -200,7 +200,7 @@ globalThis.PYRAMID = {
       ],
       notes: {
         group: [
-          "Five people logged week 4: Matt and Jay in the Sheet, Rich, Julie and Joe from board photos. 4 of 15 machines were on plan, 10 over and 1 under. The one under is Joe's Row, where set 1 was cut short.",
+          "Five people logged week 4: Matt and Jay in the Sheet, Rich, Julie and Joe from board photos. 4 of 15 machines were on plan, 10 over and 1 under. The one under is Joe's Row, where Joe stopped part way through set 1.",
           "The Ski is still the machine most often over plan: over for 4 of 5 people (Matt +19%, Julie +13%, Joe +13%, Rich +11%). Only Jay was on plan there (+2%).",
           "Set 2 matched or beat set 1 on 10 of 15 machines. Jay was the only one to drop on every machine, by 3 or 4 calories, and still landed set 2 on plan on all three.",
           "Week 5 cuts recovery (1:30 target, 1:00 recovery, 1:00 target, 0:30 recovery) and has no rest between machines, so working above target pace now will cost more next week. Sanna, Lindsay, Jo, Anto and Joel have not logged week 4."
@@ -209,7 +209,7 @@ globalThis.PYRAMID = {
         Jay: "Closer to plan than week 3, when all three machines were 7% to 8% over: Ski on plan (+2%), Echo 6% over, Row 5% over. Set 1 was over plan on the Echo and Row and set 2 came back inside it, 3 to 4 calories lower on every machine. Jay's comments say it was hard (\"Tough\", \"Well that sucked\", \"Holding on\"). Starting set 1 at the bottom of the target range should make set 2 easier to hold in week 5, when recovery gets shorter.",
         Rich: "Echo on plan for the third week running (+4%), with sets of 67 and 68. Row 16% over and Ski 11% over, both with steady sets. That matches weeks 2 and 3, when Rich worked at about 1050 on the Row against a target range of 907 to 994. The Row and Ski paces may undersell Rich; the week 8 retest will tell. Logged from a board photo, so no comments this week.",
         Julie: "Row on plan (+4%), with set 1 at 65, just over the top of 59 to 65. Ski 13% over, about where it was in week 3 (+12%). Echo 23% over (44 and 44 against 34 to 38), up from 6% in week 3. The Echo has been Julie's hardest machine, so holding the bottom of 160 to 175 W next week would bring it back toward plan. Sets were steady throughout. Logged from a board photo.",
-        Joe: "Row set 1 was cut short at 62, so the Row shows 23% under; set 2 was 90, just under the 93 to 104 plan. Ski 13% over and Echo 19% over, with set 2 beating set 1 on both. In week 2 Joe found the paces too easy and was 14% over on the Ski and 24% over on the Echo, so the pattern holds. The Echo was Joe's last machine in the week 1 test, so its pace may have been set low; the week 8 retest will tell. Logged from a board photo."
+        Joe: "Joe stopped part way through Row set 1 (62) and completed the rest of the session, so the Row shows 23% under. Set 2 on the Row was 90, just under the 93 to 104 plan. Ski 13% over and Echo 19% over, with set 2 beating set 1 on both. In week 2 Joe found the paces too easy and was 14% over on the Ski and 24% over on the Echo, so the pattern holds. The Echo was Joe's last machine in the week 1 test, so its pace may have been set low; the week 8 retest will tell. Logged from a board photo."
       }
     }
   ],
