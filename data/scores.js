@@ -6,6 +6,8 @@
 // cycleStart: the date week 2 starts; later weeks start every 7 days.
 // sessions: cycle-session results copied from the results Sheet, one row per section, plus notes written from them.
 //   Rows with from: "board" came from a board photo instead of the Sheet.
+// sessionOrder: optional { fromWeek, order } for a person who changes machine order for cycle sessions
+//   from that week on; the week 1 test order and earlier weeks' results are left as they were.
 // overrides: per-person week-8 targets that replace the +5% default, e.g. { Julie: { week8: { row: 140 } } }.
 globalThis.PYRAMID = {
   machines: ["echo", "row", "ski"],
@@ -20,7 +22,8 @@ globalThis.PYRAMID = {
     { name: "Rich",  tests: { week1: { date: null, order: ["echo", "row", "ski"], boardTotal: 405, pieces: { echo: [60, 39, 25, 14], row: [62, 43, 25, 14], ski: [54, 34, 22, 13] } }, week8: null }, paces: { echo: { target: [290, 317], recovery: [179, 207] }, row: { target: [907, 994], recovery: [648, 734] }, ski: { target: [775, 849], recovery: [554, 627] } } },
     { name: "Joe",   tests: { week1: { date: null, order: ["row", "ski", "echo"], boardTotal: 460, pieces: { echo: [51, 35, 21, 16], row: [82, 58, 40, 21], ski: [57, 40, 26, 13] } }, week8: null }, paces: { echo: { target: [258, 283], recovery: [160, 185] }, row: { target: [1266, 1387], recovery: [905, 1025] }, ski: { target: [857, 938], recovery: [612, 694] } } },
     // Jo: starting machine recorded as "Ski?" on the sheet; order assumed from the usual Echo, Row, Ski rotation.
-    { name: "Jo",    tests: { week1: { date: null, order: ["ski", "echo", "row"], boardTotal: 330, pieces: { echo: [40, 31, 21, 12], row: [50, 37, 24, 12], ski: [41, 30, 21, 11] } }, week8: null }, paces: { echo: { target: [218, 239], recovery: [135, 156] }, row: { target: [775, 849], recovery: [554, 627] }, ski: { target: [649, 711], recovery: [464, 525] } } },
+    // From week 4 Jo does the sessions Bike (Echo), Row, Ski; weeks 2 and 3 stay as logged.
+    { name: "Jo",    tests: { week1: { date: null, order: ["ski", "echo", "row"], boardTotal: 330, pieces: { echo: [40, 31, 21, 12], row: [50, 37, 24, 12], ski: [41, 30, 21, 11] } }, week8: null }, paces: { echo: { target: [218, 239], recovery: [135, 156] }, row: { target: [775, 849], recovery: [554, 627] }, ski: { target: [649, 711], recovery: [464, 525] } }, sessionOrder: { fromWeek: 4, order: ["echo", "row", "ski"] } },
     { name: "Jay",   tests: { week1: { date: null, order: ["echo", "row", "ski"], boardTotal: 462, pieces: { echo: [62, 45, 29, 16], row: [68, 45, 30, 16], ski: [64, 43, 28, 16] } }, week8: null }, paces: { echo: { target: [319, 350], recovery: [198, 228] }, row: { target: [1002, 1097], recovery: [716, 811] }, ski: { target: [951, 1042], recovery: [680, 770] } } },
     // Joel: machine order Echo, Row, Ski, confirmed by Joe.
     { name: "Joel",    tests: { week1: { date: null, order: ["echo", "row", "ski"], boardTotal: 432, pieces: { echo: [48, 38, 28, 17], row: [65, 46, 30, 15], ski: [57, 43, 28, 17] } }, week8: null }, paces: { echo: { target: [275, 301], recovery: [170, 197] }, row: { target: [983, 1076], recovery: [702, 796] }, ski: { target: [914, 1000], recovery: [653, 740] } } },
@@ -158,6 +161,55 @@ globalThis.PYRAMID = {
         Jo: "Over plan on all three: Ski +13%, Echo +11%, Row +20%. The Echo was on plan in week 2 and is now 11% over, even though Jo hates the bike, and it was the only machine where set 2 dropped (49 to 47). That suggests the Echo started a little hot. The Row is 20% over for the second week with identical sets; it was Jo's last machine in the week 1 test, so its pace may have been set low. The week 8 retest will tell.",
         Sanna: "On plan on all three for the second week: Echo -3%, Row +3%, Ski +5%. Sets were near identical. The Ski sits at the very top of the plan (47 and 46 against 42 to 47). Keep the same paces for week 4.",
         Lindsay: "On plan on all three for the second week: Ski +1%, Echo -1%, Row -2%. Set 2 matched or beat set 1 on every machine. The Row is at the lower end of the plan (63 and 65 against 62 to 69), so there is a little room there. Keep the same paces for week 4."
+      }
+    },
+    {
+      week: 4, date: "2026-12-10",
+      rows: [
+        { name: "Matt", set: 1, machine: "row", calories: 98, comment: "" },
+        { name: "Matt", set: 2, machine: "row", calories: 97, comment: "" },
+        { name: "Matt", set: 1, machine: "ski", calories: 81, comment: "Again, fairly easy to hold paces above target: 1000-1100. Recovery 825-875" },
+        { name: "Matt", set: 2, machine: "ski", calories: 81, comment: "Same as set 1" },
+        { name: "Matt", set: 1, machine: "echo", calories: 56, comment: "Fairly easy to hold paces" },
+        { name: "Matt", set: 2, machine: "echo", calories: 57, comment: "Same as set 1" },
+        { name: "Jay", set: 1, machine: "echo", calories: 77, comment: "" },
+        { name: "Jay", set: 2, machine: "echo", calories: 74, comment: "Tough" },
+        { name: "Jay", set: 1, machine: "row", calories: 84, comment: "" },
+        { name: "Jay", set: 2, machine: "row", calories: 80, comment: "Well that sucked" },
+        { name: "Jay", set: 1, machine: "ski", calories: 77, comment: "" },
+        { name: "Jay", set: 2, machine: "ski", calories: 74, comment: "Holding on" },
+        // From board photos sent by Joe on 2026-12-10 (orange ink: Rich; purple ink: Julie; green ink: Joe); none of them has logged week 4 in the Sheet.
+        { name: "Rich", set: 1, machine: "echo", calories: 67, comment: "", from: "board" },
+        { name: "Rich", set: 2, machine: "echo", calories: 68, comment: "", from: "board" },
+        { name: "Rich", set: 1, machine: "row", calories: 82, comment: "", from: "board" },
+        { name: "Rich", set: 2, machine: "row", calories: 82, comment: "", from: "board" },
+        { name: "Rich", set: 1, machine: "ski", calories: 66, comment: "", from: "board" },
+        { name: "Rich", set: 2, machine: "ski", calories: 68, comment: "", from: "board" },
+        { name: "Julie", set: 1, machine: "row", calories: 65, comment: "", from: "board" },
+        { name: "Julie", set: 2, machine: "row", calories: 64, comment: "", from: "board" },
+        { name: "Julie", set: 1, machine: "ski", calories: 58, comment: "", from: "board" },
+        { name: "Julie", set: 2, machine: "ski", calories: 58, comment: "", from: "board" },
+        { name: "Julie", set: 1, machine: "echo", calories: 44, comment: "", from: "board" },
+        { name: "Julie", set: 2, machine: "echo", calories: 44, comment: "", from: "board" },
+        { name: "Joe", set: 1, machine: "row", calories: 62, comment: "Stopped part way through this set", from: "board" },
+        { name: "Joe", set: 2, machine: "row", calories: 90, comment: "", from: "board" },
+        { name: "Joe", set: 1, machine: "ski", calories: 75, comment: "", from: "board" },
+        { name: "Joe", set: 2, machine: "ski", calories: 76, comment: "", from: "board" },
+        { name: "Joe", set: 1, machine: "echo", calories: 68, comment: "", from: "board" },
+        { name: "Joe", set: 2, machine: "echo", calories: 70, comment: "", from: "board" }
+      ],
+      notes: {
+        group: [
+          "Five people logged week 4: Matt and Jay in the Sheet, Rich, Julie and Joe from board photos. 4 of 15 machines were on plan, 10 over and 1 under. The one under is Joe's Row, where Joe stopped part way through set 1.",
+          "The Ski is still the machine most often over plan: over for 4 of 5 people (Matt +19%, Julie +13%, Joe +13%, Rich +11%). Only Jay was on plan there (+2%).",
+          "Set 2 matched or beat set 1 on 10 of 15 machines. Jay was the only one to drop on every machine, by 3 or 4 calories, and still landed set 2 on plan on all three.",
+          "Week 5 cuts recovery (1:30 target, 1:00 recovery, 1:00 target, 0:30 recovery) and has no rest between machines, so working above target pace now will cost more next week. Sanna, Lindsay, Jo, Anto and Joel have not logged week 4."
+        ],
+        Matt: "Row on plan for the third week running (98 and 97 against 93 to 102). Ski 19% over: Matt again held 1000 to 1100 target and 825 to 875 recovery, against ranges of 876 to 959 and 626 to 709, and found it fairly easy. Echo 7% over, also fairly easy. Sets were identical or within 1 calorie. Recovery is still where most of the Ski gap is; the week 8 retest will tell whether the Ski pace undersells Matt.",
+        Jay: "Closer to plan than week 3, when all three machines were 7% to 8% over: Ski on plan (+2%), Echo 6% over, Row 5% over. Set 1 was over plan on the Echo and Row and set 2 came back inside it, 3 to 4 calories lower on every machine. Jay's comments say it was hard (\"Tough\", \"Well that sucked\", \"Holding on\"). Starting set 1 at the bottom of the target range should make set 2 easier to hold in week 5, when recovery gets shorter.",
+        Rich: "Echo on plan for the third week running (+4%), with sets of 67 and 68. Row 16% over and Ski 11% over, both with steady sets. That matches weeks 2 and 3, when Rich worked at about 1050 on the Row against a target range of 907 to 994. The Row and Ski paces may undersell Rich; the week 8 retest will tell. Logged from a board photo, so no comments this week.",
+        Julie: "Row on plan (+4%), with set 1 at 65, just over the top of 59 to 65. Ski 13% over, about where it was in week 3 (+12%). Echo 23% over (44 and 44 against 34 to 38), up from 6% in week 3. The Echo has been Julie's hardest machine, so holding the bottom of 160 to 175 W next week would bring it back toward plan. Sets were steady throughout. Logged from a board photo.",
+        Joe: "Joe stopped part way through Row set 1 (62) and completed the rest of the session, so the Row shows 23% under. Set 2 on the Row was 90, just under the 93 to 104 plan. Ski 13% over and Echo 19% over, with set 2 beating set 1 on both. In week 2 Joe found the paces too easy and was 14% over on the Ski and 24% over on the Echo, so the pattern holds. The Echo was Joe's last machine in the week 1 test, so its pace may have been set low; the week 8 retest will tell. Logged from a board photo."
       }
     }
   ],

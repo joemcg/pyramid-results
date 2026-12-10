@@ -227,7 +227,7 @@
   function lastWeekView(view) { return !view.upcoming && C.session(view.week - 1) ? { week: view.week - 1, upcoming: false, lastWeek: true } : null; }
 
   function sessionBlock(p, view) {
-    var ses = C.session(view.week), rows = C.paceRows(p.raw);
+    var ses = C.session(view.week), rows = C.paceRows(p.raw, view.week);
     if (!ses || !rows || !rows.length) return "";
     function rng(r) { return r[0] + "–" + r[1]; }
     var head = view.upcoming ? "Next session: week " + view.week : "Week " + view.week + (view.lastWeek ? ", last week" : "");
@@ -280,7 +280,7 @@
 
   // Last week's log under this week's card: collapsed once the person has logged it, open until then.
   function lastWeekBlock(p, view) {
-    var ses = C.session(view.week), rows = C.paceRows(p.raw);
+    var ses = C.session(view.week), rows = C.paceRows(p.raw, view.week);
     if (!ses || !rows || !rows.length) return "";
     var done = !!sheetEntries(p, view.week) || !!store("pyramid-saved:" + p.slug + ":" + view.week);
     var head = "Week " + view.week + ", last week";

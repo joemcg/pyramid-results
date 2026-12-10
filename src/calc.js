@@ -37,6 +37,18 @@
       MACHINES.every(function (m) { return o.indexOf(m) >= 0; });
     return valid ? o.slice() : MACHINES.slice();
   }
+  function fullOrder(o) {
+    return Array.isArray(o) && o.length === MACHINES.length && MACHINES.every(function (m) { return o.indexOf(m) >= 0; });
+  }
+
+  // The order the person uses the machines in a cycle session. A person's sessionOrder
+  // ({ fromWeek, order }) applies from that week on; earlier weeks, and anyone without one,
+  // follow the week 1 test order. The week 1 test itself always shows the order it was done in.
+  function sessionOrder(person, week) {
+    var so = person && person.sessionOrder;
+    if (so && week != null && week >= so.fromWeek && fullOrder(so.order)) return so.order.slice();
+    return machineOrder(person && person.tests && person.tests.week1);
+  }
 
   // Machine-mix segments in the order the machines were used. Empty if the test is incomplete.
   function mixSegments(test) {
@@ -55,12 +67,12 @@
     });
   }
 
-  // Training paces from the official calculator, in the order the machines were used. null if none recorded.
+  // Training paces from the official calculator, in the order the machines were used in week 1,
+  // or, given a cycle week, in the order they are used in that week's session. null if none recorded.
   var PACE_UNITS = { echo: "W", row: "cal/hr", ski: "cal/hr" };
-  function paceRows(person) {
+  function paceRows(person, week) {
     if (!person || !person.paces) return null;
-    var w1 = person.tests && person.tests.week1;
-    return machineOrder(w1).filter(function (m) { return person.paces[m]; }).map(function (m) {
+    return sessionOrder(person, week).filter(function (m) { return person.paces[m]; }).map(function (m) {
       return { machine: m, name: NAMES[m], unit: PACE_UNITS[m], target: person.paces[m].target, recovery: person.paces[m].recovery };
     });
   }
@@ -322,7 +334,7 @@
   function sessionReport(person, week, rows) {
     var mine = rows.filter(function (r) { return r.name === person.name; });
     if (!mine.length) return null;
-    var machines = machineOrder(person.tests && person.tests.week1).map(function (m) {
+    var machines = sessionOrder(person, week).map(function (m) {
       var sets = mine.filter(function (r) { return r.machine === m && r.calories != null; })
         .sort(function (a, b) { return a.set - b.set; })
         .map(function (r) { var plan = sectionPlan(person, week, r.set, m); return { set: r.set, calories: r.calories, plan: plan, status: plan ? planStatus(r.calories, plan) : null }; });
@@ -405,7 +417,7 @@
   var api = {
     MACHINES: MACHINES, NAMES: NAMES, MINUTES: MINUTES,
     summarise: summarise, testedCount: testedCount,
-    machineOrder: machineOrder, mixSegments: mixSegments, groupOrder: groupOrder, tabOrder: tabOrder, paceRows: paceRows, paceGoals: paceGoals, kick: kick, shares: shares,
+    machineOrder: machineOrder, sessionOrder: sessionOrder, mixSegments: mixSegments, groupOrder: groupOrder, tabOrder: tabOrder, paceRows: paceRows, paceGoals: paceGoals, kick: kick, shares: shares,
     groupMedianShares: groupMedianShares, balance: balance, targets: targets,
     improvement: improvement, improvementRanking: improvementRanking,
     programme: programme, sectionPlan: sectionPlan, blockMakeup: blockMakeup, loggedEntries: loggedEntries, sessionReport: sessionReport, sessionSummary: sessionSummary, sessionWeek: sessionWeek, session: session, sessionSteps: sessionSteps, parseCalories: parseCalories, buildPayload: buildPayload, programmeMinutes: programmeMinutes, programmeScaleMax: programmeScaleMax, routeFromHash: routeFromHash,

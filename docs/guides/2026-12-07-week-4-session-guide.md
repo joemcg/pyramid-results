@@ -24,9 +24,9 @@ Plan = calories for one 5:00 block on that machine (one set), from your own pace
 | Jay | Echo | 319–350 W | 198–228 W | 68 / 68 | **68–75** |
 | | Row | 1002–1097 | 716–811 | 74 / 74 | **74–82** |
 | | Ski | 951–1042 | 680–770 | 70 / 70 | **70–78** |
-| Jo | Ski | 649–711 | 464–525 | 50 / 51 | **48–53** |
-| | Echo | 218–239 W | 135–156 W | 49 / 47 | **46–51** |
+| Jo | Echo | 218–239 W | 135–156 W | 49 / 47 | **46–51** |
 | | Row | 775–849 | 554–627 | 64 / 64 | **57–63** |
+| | Ski | 649–711 | 464–525 | 50 / 51 | **48–53** |
 | Julie | Row | 794–869 | 567–643 | 55 / 56 | **59–65** |
 | | Ski | 662–725 | 473–536 | 51 / 51 | **49–54** |
 | | Echo | 160–175 W | 99–114 W | 33 / 34 | **34–38** |
@@ -49,9 +49,9 @@ Week 3 was a 4:30 block and week 4 is a 5:00 block, so the week 4 plan should co
 
 | Order | People |
 |---|---|
-| Echo → Row → Ski | Jay, Rich, Sanna |
+| Echo → Row → Ski | Jay, Jo, Rich, Sanna |
 | Row → Ski → Echo | Julie, Matt |
-| Ski → Echo → Row | Jo, Lindsay |
+| Ski → Echo → Row | Lindsay |
 
 > Two 1:30 pieces per machine, recovery that's actually easy, and set 2 the same as set 1.
 

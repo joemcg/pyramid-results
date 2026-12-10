@@ -327,3 +327,15 @@ test("loggedEntries turns one person's rows into entry values, later rows winnin
   assert.equal(C.loggedEntries(rows, "Z"), null);
   assert.equal(C.loggedEntries(undefined, "A"), null);
 });
+
+test("sessionOrder applies from its week on and falls back to the week 1 order", () => {
+  const p = { tests: { week1: { order: ["ski", "echo", "row"] } }, sessionOrder: { fromWeek: 4, order: ["echo", "row", "ski"] },
+    paces: { echo: { target: [1, 2], recovery: [1, 2] }, row: { target: [1, 2], recovery: [1, 2] }, ski: { target: [1, 2], recovery: [1, 2] } } };
+  assert.deepEqual(C.sessionOrder(p, 3), ["ski", "echo", "row"]);
+  assert.deepEqual(C.sessionOrder(p, 4), ["echo", "row", "ski"]);
+  assert.deepEqual(C.paceRows(p).map((r) => r.machine), ["ski", "echo", "row"], "no week: week 1 order");
+  assert.deepEqual(C.paceRows(p, 5).map((r) => r.machine), ["echo", "row", "ski"]);
+  assert.deepEqual(C.sessionOrder(person("Matt"), 4), ["row", "ski", "echo"], "no sessionOrder: week 1 order");
+  assert.deepEqual(C.sessionOrder({ ...p, sessionOrder: { fromWeek: 4, order: ["row", "row", "ski"] } }, 5),
+    ["ski", "echo", "row"], "invalid sessionOrder falls back to week 1 order");
+});
