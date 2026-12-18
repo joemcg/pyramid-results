@@ -184,7 +184,7 @@ globalThis.PYRAMID = {
         { name: "Julie", set: 2, machine: "ski", calories: 58, comment: "" },
         { name: "Julie", set: 1, machine: "echo", calories: 44, comment: "" },
         { name: "Julie", set: 2, machine: "echo", calories: 44, comment: "" },
-        // From board photos sent by Joe: Rich (orange ink) and Joe (green ink) on 2026-12-10, Jo (black ink) and Lindsay (purple ink) on 2026-12-11. None of them has logged week 4 in the Sheet.
+        // From board photos sent by Joe: Rich (orange ink) and Joe (green ink) on 2026-12-10, Jo (black ink) and Lindsay (purple ink) on 2026-12-11, Sanna (purple ink) on 2026-12-18. None of them has logged week 4 in the Sheet.
         { name: "Rich", set: 1, machine: "echo", calories: 67, comment: "", from: "board" },
         { name: "Rich", set: 2, machine: "echo", calories: 68, comment: "", from: "board" },
         { name: "Rich", set: 1, machine: "row", calories: 82, comment: "", from: "board" },
@@ -208,14 +208,20 @@ globalThis.PYRAMID = {
         { name: "Lindsay", set: 1, machine: "echo", calories: 52, comment: "", from: "board" },
         { name: "Lindsay", set: 2, machine: "echo", calories: 53, comment: "", from: "board" },
         { name: "Lindsay", set: 1, machine: "row", calories: 74, comment: "", from: "board" },
-        { name: "Lindsay", set: 2, machine: "row", calories: 75, comment: "", from: "board" }
+        { name: "Lindsay", set: 2, machine: "row", calories: 75, comment: "", from: "board" },
+        { name: "Sanna", set: 1, machine: "echo", calories: 37, comment: "", from: "board" },
+        { name: "Sanna", set: 2, machine: "echo", calories: 37, comment: "", from: "board" },
+        { name: "Sanna", set: 1, machine: "row", calories: 59, comment: "", from: "board" },
+        { name: "Sanna", set: 2, machine: "row", calories: 55, comment: "", from: "board" },
+        { name: "Sanna", set: 1, machine: "ski", calories: 50, comment: "", from: "board" },
+        { name: "Sanna", set: 2, machine: "ski", calories: 50, comment: "", from: "board" }
       ],
       notes: {
         group: [
-          "Seven people logged week 4: Matt, Jay and Julie in the Sheet, Rich, Joe, Jo and Lindsay from board photos. 8 of 21 machines were on plan, 12 over and 1 under. Lindsay was on plan on everything for the third week running. The one under is Joe's Row, where Joe stopped part way through set 1.",
-          "The Ski is still the machine most often over plan: over for 5 of 7 people (Matt +19%, Julie +13%, Joe +13%, Rich +11%, Jo +9%). Only Jay (+2%) and Lindsay (+1%) were on plan there.",
-          "Set 2 matched or beat set 1 on 13 of 21 machines. Jay and Jo dropped on every machine, by 1 to 4 calories; Jay still landed set 2 on plan on all three.",
-          "Week 5 cuts recovery (1:30 target, 1:00 recovery, 1:00 target, 0:30 recovery) and has no rest between machines, so working above target pace now will cost more next week. Sanna, Anto and Joel have not logged week 4."
+          "Eight people logged week 4: Matt, Jay and Julie in the Sheet, Rich, Joe, Jo, Lindsay and Sanna from board photos. 11 of 24 machines were on plan, 12 over and 1 under. Lindsay and Sanna were on plan on everything for the third week running. The one under is Joe's Row, where Joe stopped part way through set 1.",
+          "The Ski is still the machine most often over plan: over for 5 of 8 people (Matt +19%, Julie +13%, Joe +13%, Rich +11%, Jo +9%). Jay (+2%), Lindsay (+1%) and Sanna (0%) were on plan there.",
+          "Set 2 matched or beat set 1 on 15 of 24 machines. Jay and Jo dropped on every machine, by 1 to 4 calories; Jay still landed set 2 on plan on all three.",
+          "Week 5 cuts recovery (1:30 target, 1:00 recovery, 1:00 target, 0:30 recovery) and has no rest between machines, so working above target pace now will cost more next week. Anto and Joel have not logged week 4."
         ],
         Matt: "Row on plan for the third week running (98 and 97 against 93 to 102). Ski 19% over: Matt again held 1000 to 1100 target and 825 to 875 recovery, against ranges of 876 to 959 and 626 to 709, and found it fairly easy. Echo 7% over, also fairly easy. Sets were identical or within 1 calorie. Recovery is still where most of the Ski gap is; the week 8 retest will tell whether the Ski pace undersells Matt.",
         Jay: "Closer to plan than week 3, when all three machines were 7% to 8% over: Ski on plan (+2%), Echo 6% over, Row 5% over. Set 1 was over plan on the Echo and Row and set 2 came back inside it, 3 to 4 calories lower on every machine. Jay's comments say it was hard (\"Tough\", \"Well that sucked\", \"Holding on\"). Starting set 1 at the bottom of the target range should make set 2 easier to hold in week 5, when recovery gets shorter.",
@@ -223,7 +229,71 @@ globalThis.PYRAMID = {
         Julie: "Row on plan (+4%), with set 1 at 65, just over the top of 59 to 65. Ski 13% over, about where it was in week 3 (+12%). Echo 23% over (44 and 44 against 34 to 38), up from 6% in week 3. The Echo has been Julie's hardest machine, so holding the bottom of 160 to 175 W next week would bring it back toward plan. Sets were steady throughout.",
         Joe: "Joe stopped part way through Row set 1 (62) and completed the rest of the session, so the Row shows 23% under. Set 2 on the Row was 90, just under the 93 to 104 plan. Ski 13% over and Echo 19% over, with set 2 beating set 1 on both. In week 2 Joe found the paces too easy and was 14% over on the Ski and 24% over on the Echo, so the pattern holds. The Echo was Joe's last machine in the week 1 test, so its pace may have been set low; the week 8 retest will tell. Logged from a board photo.",
         Jo: "First week on the new order (Bike, Row, Ski), and the closest to plan Jo has been so far: Echo on plan (+3%), Row 9% over and Ski 9% over, down from +11%, +20% and +13% in week 3. The Echo was steady at 51 and 50. Set 2 dropped by 1 or 2 calories on every machine, so set 1 may be starting a little hot. The Row is over plan for the third week running; it was Jo's last machine in the week 1 test, so its pace may have been set low. The week 8 retest will tell. Logged from a board photo.",
-        Lindsay: "On plan on all three for the third week running: Ski +1%, Echo +2%, Row +1%. Set 2 beat set 1 by 1 calorie on every machine and still stayed inside the plan. The Row, which sat at the lower end of the plan in week 3, is now in the middle (74 and 75 against 70 to 77). The longer target pieces made no difference. Keep the same paces for week 5. Logged from a board photo."
+        Lindsay: "On plan on all three for the third week running: Ski +1%, Echo +2%, Row +1%. Set 2 beat set 1 by 1 calorie on every machine and still stayed inside the plan. The Row, which sat at the lower end of the plan in week 3, is now in the middle (74 and 75 against 70 to 77). The longer target pieces made no difference. Keep the same paces for week 5. Logged from a board photo.",
+        Sanna: "On plan on all three for the third week running: Echo -1%, Row +4%, Ski 0%. The Echo and Ski sets were identical. Row set 1 was 59, just over the 52 to 58 plan, and set 2 dropped to 55, inside it; starting the Row at the bottom of 706 to 773 would even the two sets out. Logged from a board photo."
+      }
+    },
+    {
+      week: 5, date: "2026-12-18",
+      rows: [
+        { name: "Jay", set: 1, machine: "echo", calories: 60, comment: "" },
+        { name: "Jay", set: 2, machine: "echo", calories: 60, comment: "" },
+        { name: "Jay", set: 1, machine: "row", calories: 65, comment: "" },
+        { name: "Jay", set: 2, machine: "row", calories: 65, comment: "" },
+        { name: "Jay", set: 1, machine: "ski", calories: 60, comment: "" },
+        { name: "Jay", set: 2, machine: "ski", calories: 60, comment: "" },
+        { name: "Matt", set: 1, machine: "row", calories: 78, comment: "" },
+        { name: "Matt", set: 2, machine: "row", calories: 78, comment: "" },
+        { name: "Matt", set: 1, machine: "ski", calories: 62, comment: "" },
+        { name: "Matt", set: 2, machine: "ski", calories: 62, comment: "" },
+        { name: "Matt", set: 1, machine: "echo", calories: 45, comment: "" },
+        { name: "Matt", set: 2, machine: "echo", calories: 45, comment: "" },
+        { name: "Rich", set: 1, machine: "echo", calories: 53, comment: "" },
+        { name: "Rich", set: 2, machine: "echo", calories: 53, comment: "" },
+        { name: "Rich", set: 1, machine: "row", calories: 64, comment: "" },
+        { name: "Rich", set: 2, machine: "row", calories: 64, comment: "" },
+        { name: "Rich", set: 1, machine: "ski", calories: 53, comment: "" },
+        { name: "Rich", set: 2, machine: "ski", calories: 54, comment: "" },
+        // From board photos sent by Joe on 2026-12-18 (black ink: Jo; lime green ink: Sanna; purple ink: Julie; green ink: Lindsay); none of them has logged week 5 in the Sheet. Rich's board matched his Sheet rows.
+        { name: "Jo", set: 1, machine: "echo", calories: 40, comment: "", from: "board" },
+        { name: "Jo", set: 2, machine: "echo", calories: 38, comment: "", from: "board" },
+        { name: "Jo", set: 1, machine: "row", calories: 50, comment: "", from: "board" },
+        { name: "Jo", set: 2, machine: "row", calories: 49, comment: "", from: "board" },
+        { name: "Jo", set: 1, machine: "ski", calories: 44, comment: "", from: "board" },
+        { name: "Jo", set: 2, machine: "ski", calories: 44, comment: "", from: "board" },
+        { name: "Sanna", set: 1, machine: "echo", calories: 29, comment: "", from: "board" },
+        { name: "Sanna", set: 2, machine: "echo", calories: 29, comment: "", from: "board" },
+        { name: "Sanna", set: 1, machine: "row", calories: 41, comment: "", from: "board" },
+        { name: "Sanna", set: 2, machine: "row", calories: 43, comment: "", from: "board" },
+        { name: "Sanna", set: 1, machine: "ski", calories: 40, comment: "", from: "board" },
+        { name: "Sanna", set: 2, machine: "ski", calories: 40, comment: "", from: "board" },
+        { name: "Julie", set: 1, machine: "row", calories: 53, comment: "", from: "board" },
+        { name: "Julie", set: 2, machine: "row", calories: 53, comment: "", from: "board" },
+        { name: "Julie", set: 1, machine: "ski", calories: 45, comment: "", from: "board" },
+        { name: "Julie", set: 2, machine: "ski", calories: 45, comment: "", from: "board" },
+        { name: "Julie", set: 1, machine: "echo", calories: 34, comment: "", from: "board" },
+        { name: "Julie", set: 2, machine: "echo", calories: 33, comment: "", from: "board" },
+        { name: "Lindsay", set: 1, machine: "ski", calories: 51, comment: "", from: "board" },
+        { name: "Lindsay", set: 2, machine: "ski", calories: 52, comment: "", from: "board" },
+        { name: "Lindsay", set: 1, machine: "echo", calories: 41, comment: "", from: "board" },
+        { name: "Lindsay", set: 2, machine: "echo", calories: 42, comment: "", from: "board" },
+        { name: "Lindsay", set: 1, machine: "row", calories: 59, comment: "", from: "board" },
+        { name: "Lindsay", set: 2, machine: "row", calories: 59, comment: "", from: "board" }
+      ],
+      notes: {
+        group: [
+          "Seven people logged week 5: Jay, Matt and Rich in the Sheet, Jo, Sanna, Julie and Lindsay from board photos. 12 of 21 machines were on plan, 8 over and 1 under: the highest share on plan so far. Jay and Lindsay were on plan on all three.",
+          "The Ski is still the machine most often over plan (Matt +13%, Rich +10%, Julie +8%, Jo +8%), but every one of those gaps is smaller than in week 4.",
+          "Shorter recovery did not cause a fade: set 2 matched or beat set 1 on 18 of 21 machines, and 14 pairs were identical. The only under-plan machine is Sanna's Row, where set 1 was 1 calorie short.",
+          "Week 6 makes the first target piece 2:00 with 0:30 recoveries (2:00 target, 0:30 recovery, 1:00 target, 0:30 recovery). Anto, Joe and Joel have not logged week 5."
+        ],
+        Jay: "On plan on all three for the first time: Echo +4%, Row +3%, Ski +1%, with identical sets on every machine. In week 4 set 1 ran over and set 2 dropped back; this week both sets sat inside the plan from the start. That is the pacing the shorter recovery needs.",
+        Matt: "Row on plan for the fourth week running (78 and 78 against 75 to 83). Ski 13% over, down from 19% in week 4. Echo 6% over, with both sets at 45, just over the top of 40 to 45. Identical sets on every machine. No pace notes this week; in week 4 Matt held 1000 to 1100 target on the Ski against 876 to 959, so the Ski is still the one to watch at the week 8 retest.",
+        Rich: "Echo on plan for the fourth week running (+1%, 53 and 53). Row 13% over and Ski 10% over, both a little closer to plan than week 4 (+16% and +11%). Sets were identical or within 1 calorie. The Row and Ski have been over plan every week, which suggests those paces undersell Rich; the week 8 retest will tell.",
+        Julie: "The Ski (8% over, from 13%) and Echo (16% over, from 23%) both came down from week 4. The Row moved from on plan (+4%) to 6% over, with 53 and 53 just above 47 to 52. The Echo is still the furthest over (34 and 33 against 27 to 30), so the bottom of 160 to 175 W is still the place to aim. Sets were steady. Logged from a board photo.",
+        Sanna: "Echo (-4%) and Ski (-1%) on plan, with identical sets. The Row shows 5% under only because set 1 was 41, 1 calorie under the 42 to 46 plan; set 2 was 43, inside it. Sanna has been on plan on all three every week before this, so this is a near miss, not a trend. Keep the same paces for week 6. Logged from a board photo.",
+        Jo: "Echo and Row on plan (-1% and +2%). The Row is on plan for the first time, after three weeks over (+22%, +20%, +9%). Ski 8% over (44 and 44 against 39 to 43). Set 2 dropped on the Echo (40 to 38) and Row (50 to 49), the same small fade as week 4, but both stayed inside the plan. Second week on the Bike, Row, Ski order, and the closest to plan so far. Logged from a board photo.",
+        Lindsay: "On plan on all three for the fourth week running: Ski +2%, Echo -1%, Row 0%. Set 2 matched or beat set 1 on every machine, so the shorter recovery made no difference. Keep the same paces for week 6. Logged from a board photo."
       }
     }
   ],
