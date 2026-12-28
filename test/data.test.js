@@ -114,12 +114,12 @@ test("week 2 of 2026-11-28 (Sheet plus Lindsay's board): eight people, Sanna and
   assert.deepEqual(C.sessionSummary(reports), { people: 8, on: 12, above: 12, below: 0, machines: 24, held: 20, pairs: 24 });
 });
 
-test("week 3 of 2026-12-04 (Sheet plus Sanna's and Lindsay's boards): seven people, Sanna and Lindsay on plan everywhere, 12 machines over plan", () => {
+test("week 3 of 2026-12-04 (Sheet plus Sanna's, Lindsay's and Joe's boards): eight people, Sanna and Lindsay on plan everywhere, 14 machines over plan", () => {
   const s = DATA.sessions.find((x) => x.week === 3);
   const reports = DATA.people.map((p) => C.sessionReport(p, 3, s.rows)).filter(Boolean);
-  assert.deepEqual(reports.map((r) => r.name).sort(), ["Jay", "Jo", "Julie", "Lindsay", "Matt", "Rich", "Sanna"]);
+  assert.deepEqual(reports.map((r) => r.name).sort(), ["Jay", "Jo", "Joe", "Julie", "Lindsay", "Matt", "Rich", "Sanna"]);
   for (const n of ["Sanna", "Lindsay"]) assert.deepEqual(reports.find((r) => r.name === n).machines.map((m) => m.status), ["on", "on", "on"], n);
-  assert.deepEqual(C.sessionSummary(reports), { people: 7, on: 9, above: 12, below: 0, machines: 21, held: 18, pairs: 21 });
+  assert.deepEqual(C.sessionSummary(reports), { people: 8, on: 10, above: 14, below: 0, machines: 24, held: 18, pairs: 24 });
 });
 
 test("Jo uses the machines Bike (Echo), Row, Ski from week 4; week 1 test and weeks 2 and 3 unchanged", () => {
