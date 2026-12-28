@@ -303,6 +303,70 @@ globalThis.PYRAMID = {
         Jo: "Echo and Row on plan (-1% and +2%). The Row is on plan for the first time, after three weeks over (+22%, +20%, +9%). Ski 8% over (44 and 44 against 39 to 43). Set 2 dropped on the Echo (40 to 38) and Row (50 to 49), the same small fade as week 4, but both stayed inside the plan. Second week on the Bike, Row, Ski order, and the closest to plan so far. Logged from a board photo.",
         Lindsay: "On plan on all three for the fourth week running: Ski +2%, Echo -1%, Row 0%. Set 2 matched or beat set 1 on every machine, so the shorter recovery made no difference. Keep the same paces for week 6. Logged from a board photo."
       }
+    },
+    {
+      week: 6, date: "2026-12-26",
+      rows: [
+        { name: "Julie", set: 1, machine: "row", calories: 54, comment: "" },
+        { name: "Julie", set: 2, machine: "row", calories: 54, comment: "" },
+        { name: "Julie", set: 1, machine: "ski", calories: 44, comment: "" },
+        { name: "Julie", set: 2, machine: "ski", calories: 44, comment: "" },
+        { name: "Julie", set: 1, machine: "echo", calories: 32, comment: "" },
+        { name: "Julie", set: 2, machine: "echo", calories: 32, comment: "" },
+        { name: "Jay", set: 1, machine: "echo", calories: 63, comment: "" },
+        { name: "Jay", set: 2, machine: "echo", calories: 61, comment: "" },
+        { name: "Jay", set: 1, machine: "row", calories: 65, comment: "" },
+        { name: "Jay", set: 2, machine: "row", calories: 64, comment: "" },
+        { name: "Jay", set: 1, machine: "ski", calories: 62, comment: "" },
+        { name: "Jay", set: 2, machine: "ski", calories: 62, comment: "" },
+        { name: "Matt", set: 1, machine: "row", calories: 81, comment: "" },
+        { name: "Matt", set: 2, machine: "row", calories: 80, comment: "" },
+        { name: "Matt", set: 1, machine: "ski", calories: 62, comment: "" },
+        { name: "Matt", set: 2, machine: "ski", calories: 63, comment: "" },
+        { name: "Matt", set: 1, machine: "echo", calories: 50, comment: "" },
+        { name: "Matt", set: 2, machine: "echo", calories: 50, comment: "" },
+        { name: "Sanna", set: 1, machine: "echo", calories: 31, comment: "" },
+        { name: "Sanna", set: 2, machine: "echo", calories: 32, comment: "" },
+        { name: "Sanna", set: 1, machine: "row", calories: 42, comment: "" },
+        { name: "Sanna", set: 2, machine: "row", calories: 44, comment: "" },
+        { name: "Sanna", set: 1, machine: "ski", calories: 41, comment: "" },
+        { name: "Sanna", set: 2, machine: "ski", calories: 40, comment: "" }
+      ],
+      notes: {
+        group: [
+          "Four people have logged week 6 so far: Jay, Matt, Julie and Sanna, all in the Sheet. 8 of 12 machines were on plan, 3 over and 1 under, the highest share on plan so far. Jay was on plan on all three.",
+          "The Ski is no longer the machine most often over plan: only Matt was over there (+10%). The Echo was over for Matt (+12%) and Julie (+5%).",
+          "The 2:00 target piece and 0:30 recoveries did not cause a real fade. Set 2 matched or beat set 1 on 8 of 12 machines, and the four drops were 1 or 2 calories.",
+          "Week 7 is the last hard session before the retest: a 4:00 round, a 3:00 round, then a tough minute on each machine. Anto, Jo, Joe, Joel, Lindsay and Rich have not logged week 6."
+        ],
+        Jay: "On plan on all three for the second week running: Echo +2%, Row -1%, Ski 0%. Set 2 dropped by 2 on the Echo (63 to 61) and 1 on the Row (65 to 64), and both stayed inside the plan. The Ski was 62 and 62. The longer target piece did not move Jay off the paces.",
+        Matt: "Row on plan for the fifth week running (81 and 80 against 78 to 86). Ski 10% over, down from 13% in week 5 and 19% in week 4. Echo 12% over (50 and 50 against 43 to 47), up from 6% in week 5 and the furthest over it has been. Sets were within 1 calorie on every machine, so the extra pace held up. The Ski has been over plan every week; the week 8 retest will tell whether its pace undersells Matt.",
+        Julie: "The closest to plan Julie has been so far: Row +5% (54 and 54, at the top of 49 to 54) and Ski +2% on plan, Echo 5% over. The Ski is on plan for the first time, and the Echo is down from 23% in week 4 and 16% in week 5. Sets were identical on every machine.",
+        Sanna: "Echo (0%) and Ski (-3%) on plan. The Row is 6% under, as in week 5 (-5%): set 1 was 42, under the 44 to 48 plan, and set 2 was 44, just inside it. Set 1 started low on the Row both weeks, so starting it at the middle of 706 to 773 would bring it back into the plan."
+      }
+    },
+    {
+      week: 7, date: "2026-12-28",
+      rows: [
+        { name: "Jay", set: 1, machine: "echo", calories: 67, comment: "The ‘bad’ bike" },
+        { name: "Jay", set: 2, machine: "echo", calories: 44, comment: "" },
+        { name: "Jay", set: 3, machine: "echo", calories: 16, comment: "" },
+        { name: "Jay", set: 1, machine: "row", calories: 76, comment: "" },
+        { name: "Jay", set: 2, machine: "row", calories: 49, comment: "" },
+        { name: "Jay", set: 3, machine: "row", calories: 16, comment: "" },
+        { name: "Jay", set: 1, machine: "ski", calories: 70, comment: "" },
+        { name: "Jay", set: 2, machine: "ski", calories: 51, comment: "" },
+        { name: "Jay", set: 3, machine: "ski", calories: 16, comment: "" }
+      ],
+      notes: {
+        group: [
+          "Jay is the first to log week 7. All three machines came in under plan across the two target rounds: Echo -13%, Row -8%, Ski -6%.",
+          "The gap was in the 3:00 round, which was under plan on every machine. In the 4:00 round the Row and Ski were on plan and the Echo was 2 calories short.",
+          "Week 7 has 24 minutes at target pace, the most of any cycle week, and only 0:30 recoveries, so some fade is no surprise. The tough minute is all out and has no plan, so it does not count in the percentages.",
+          "The week 8 retest is next. Everyone except Jay has yet to log week 7."
+        ],
+        Jay: "The 4:00 round was close: Row 76 and Ski 70 on plan, Echo 67 against 69 to 76, on what Jay called the bad bike. The 3:00 round dropped off everywhere: Echo 44 against 53 to 58, Row 49 against 56 to 62, Ski 51 against 53 to 59. The tough minute was 16 on every machine, exactly what Jay scored in the 1 minute efforts in the week 1 test, so the top-end effort was still there at the end. Jay was on plan on all three in weeks 5 and 6, so this looks like the longer session, not the paces."
+      }
     }
   ],
   overrides: {}

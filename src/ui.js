@@ -432,15 +432,17 @@
   }
 
   // Every logged machine as a row: the plan range as a band, set 1 as a ring, set 2 as a dot, all as % against the plan midpoint.
-  function planChart(reports) {
+  // word: "Set", or "Round" in week 7. Sections without a plan (the tough minute) are left out.
+  function planChart(reports, word) {
     var rows = [];
     reports.forEach(function (r, gi) {
       r.machines.forEach(function (m, mi) {
-        if (!m.sets.length || !m.sets[0].plan) return;
-        var mid = m.sets[0].plan.mid;
+        var planned = m.sets.filter(function (x) { return x.plan; });
+        if (!planned.length) return;
+        var mid = planned[0].plan.mid;
         rows.push({ person: mi === 0 ? r.name : "", gap: gi > 0 && mi === 0, m: m, mid: mid,
-          lo: m.sets[0].plan.lo / mid - 1, hi: m.sets[0].plan.hi / mid - 1,
-          pts: m.sets.map(function (x) { return { set: x.set, v: x.calories / x.plan.mid - 1 }; }) });
+          lo: planned[0].plan.lo / mid - 1, hi: planned[0].plan.hi / mid - 1,
+          pts: planned.map(function (x) { return { set: x.set, v: x.calories / x.plan.mid - 1 }; }) });
       });
     });
     if (!rows.length) return "";
@@ -471,15 +473,26 @@
           : '<circle cx="' + X(q.v).toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4" class="f-' + r.m.machine + '"/>';
       });
       body += '<text x="' + (W - 2) + '" y="' + (cy + 4).toFixed(1) + '" class="val end c-' + r.m.machine + '">' + pctLabel(r.m.vsPlan) + "</text>";
-      desc.push((r.person || "") + " " + r.m.name + ": " + r.pts.map(function (q) { return "set " + q.set + " " + pctLabel(q.v); }).join(", ") + ", " + STATUS_TEXT[r.m.status]);
+      desc.push((r.person || "") + " " + r.m.name + ": " + r.pts.map(function (q) { return word.toLowerCase() + " " + q.set + " " + pctLabel(q.v); }).join(", ") + ", " + STATUS_TEXT[r.m.status]);
       y += rh;
     });
     var legend = '<rect x="2" y="7" width="16" height="10" rx="2" class="pm-rest"/><text x="22" y="16" class="ax">Plan range</text>' +
-      '<circle cx="104" cy="12" r="3.6" fill="#1E2124" stroke="#E8EDE5" stroke-width="2"/><text x="112" y="16" class="ax">Set 1</text>' +
-      '<circle cx="160" cy="12" r="4" fill="#E8EDE5"/><text x="168" y="16" class="ax">Set 2</text>' +
+      '<circle cx="104" cy="12" r="3.6" fill="#1E2124" stroke="#E8EDE5" stroke-width="2"/><text x="112" y="16" class="ax">' + word + ' 1</text>' +
+      '<circle cx="' + (word === "Set" ? 160 : 176) + '" cy="12" r="4" fill="#E8EDE5"/><text x="' + (word === "Set" ? 168 : 184) + '" y="16" class="ax">' + word + ' 2</text>' +
       '<text x="' + (W - 2) + '" y="16" class="ax end">Average</text>';
     return '<svg class="chart" style="max-height:none" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Calories per block against the plan midpoint, by person and machine. ' + esc(desc.join(". ")) + '">' +
       legend + g + body + '<text x="' + (L + pw / 2) + '" y="' + (H - 2) + '" class="ax mid">Against the middle of the plan</text></svg>';
+  }
+
+  function roundRows(r) {
+    return '<div class="rp rd hd"><span></span><span>4:00 round</span><span>3:00 round</span><span>Tough min</span><span>vs plan</span></div>' + r.machines.map(function (m) {
+      function cell(n) {
+        var x = m.sets.filter(function (q) { return q.set === n; })[0];
+        if (!x) return "<span>–</span>";
+        return '<span><span class="' + (x.status || "") + '">' + x.calories + "</span>" + (x.plan ? '<small class="pl">' + Math.round(x.plan.lo) + "–" + Math.round(x.plan.hi) + "</small>" : "") + "</span>";
+      }
+      return '<div class="rp rd ' + m.machine + '"><span class="nm">' + m.name + "</span>" + cell(1) + cell(2) + cell(3) + "<span>" + (m.vsPlan == null ? "–" : pctLabel(m.vsPlan)) + "</span></div>";
+    }).join("");
   }
 
   function reportCard(r, ses) {
@@ -488,8 +501,11 @@
     r.machines.forEach(function (m) { if (m.status) counts[m.status].push(m.name); });
     var head = counts.on.length === r.machines.length ? "On plan on all three"
       : counts.above.length === r.machines.length ? "Over plan on all three"
+      : counts.below.length === r.machines.length ? "Under plan on all three"
       : ["above", "below", "on"].filter(function (k) { return counts[k].length; }).map(function (k) { return (k === "on" ? "On plan" : k === "above" ? "Over" : "Under") + ": " + counts[k].join(", "); }).join(". ");
-    var rows = '<div class="rp hd"><span></span><span>Set 1</span><span>Set 2</span><span>Plan</span><span>vs plan</span></div>' + r.machines.map(function (m) {
+    var rounds = C.session(ses.week).sets === 1;
+    // Week 7: each round has its own plan, shown under its calories; the tough minute has none.
+    var rows = rounds ? roundRows(r) : '<div class="rp hd"><span></span><span>Set 1</span><span>Set 2</span><span>Plan</span><span>vs plan</span></div>' + r.machines.map(function (m) {
       var plan = m.sets[0] && m.sets[0].plan;
       function cell(i) { var x = m.sets[i]; return x ? '<span class="' + (x.status || "") + '">' + x.calories + "</span>" : "<span>–</span>"; }
       return '<div class="rp ' + m.machine + '"><span class="nm">' + m.name + "</span>" + cell(0) + cell(1) +
@@ -508,15 +524,19 @@
     var mk = C.blockMakeup(ses.week) || { block: "", target: "", recovery: "" };
     var d = ses.date.split("-").map(Number), when = new Date(d[0], d[1] - 1, d[2]).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
     var missing = D.people.filter(function (p) { return !reports.some(function (r) { return r.name === p.name; }); }).map(function (p) { return p.name; });
+    var rounds = C.session(ses.week).sets === 1;
     var stats = '<div class="tr rs"><div><span class="v">' + sum.people + '</span><span class="l">logged</span></div>' +
       '<div><span class="v">' + sum.on + '</span><span class="l">on plan</span></div><div><span class="v">' + sum.above + '</span><span class="l">over plan</span></div>' +
-      '<div><span class="v">' + sum.held + "/" + sum.pairs + '</span><span class="l">set 2 ≥ set 1</span></div></div>';
-    return '<section class="lcd"><h2>Week ' + ses.week + " results</h2><p>Logged up to " + esc(when) + ". " + esc(w ? w.session.pattern : "") + ", " + (w ? w.session.sets : 2) + ' sets.</p>' + stats +
-      '<p class="foot">Each ' + mk.block + " block is " + mk.target + " at target pace and " + mk.recovery + ' at recovery pace, so each person\'s plan for a block is a calorie range from their own paces. Counts are per machine, ' + sum.machines + " in all." +
+      (rounds ? '<div><span class="v">' + sum.below + '</span><span class="l">under plan</span></div></div>'
+        : '<div><span class="v">' + sum.held + "/" + sum.pairs + '</span><span class="l">set 2 ≥ set 1</span></div></div>');
+    var how = rounds ? "The 4:00 and 3:00 rounds each end with 0:30 at recovery pace, and each person's plan for a round is a calorie range from their own paces. The tough minute is all out, so it has no plan. Counts are per machine, "
+      : "Each " + mk.block + " block is " + mk.target + " at target pace and " + mk.recovery + " at recovery pace, so each person's plan for a block is a calorie range from their own paces. Counts are per machine, ";
+    return '<section class="lcd"><h2>Week ' + ses.week + " results</h2><p>Logged up to " + esc(when) + ". " + esc(w ? w.session.pattern : "") + (rounds ? ".</p>" : ", " + (w ? w.session.sets : 2) + " sets.</p>") + stats +
+      '<p class="foot">' + how + sum.machines + " in all." +
       (missing.length ? " Not logged yet: " + esc(missing.join(", ")) + "." : "") + "</p></section>" +
-      '<section class="lcd"><h2>Against the plan</h2><div class="scope">' + planChart(reports) + '</div><p class="foot">Grey band: the plan range for one block. Right: the average of both sets against the middle of the plan.</p></section>' +
+      '<section class="lcd"><h2>Against the plan</h2><div class="scope">' + planChart(reports, rounds ? "Round" : "Set") + '</div><p class="foot">Grey band: the plan range for one ' + (rounds ? "round. Right: both rounds together" : "block. Right: the average of both sets") + ' against the middle of the plan.</p></section>' +
       (ses.notes && ses.notes.group ? '<section class="lcd"><h2>What stands out</h2><ul class="ko">' + ses.notes.group.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></section>" : "") +
-      '<section class="lcd"><h2>By person</h2>' + reports.map(function (r) { return reportCard(r, ses); }).join("") + '<p class="foot">Calories per ' + mk.block + " block. Plan: the range from " + mk.target + " at target pace plus " + mk.recovery + ' at recovery pace.</p></section>';
+      '<section class="lcd"><h2>By person</h2>' + reports.map(function (r) { return reportCard(r, ses); }).join("") + (rounds ? '<p class="foot">Calories per round, with the plan range under each. vs plan covers the 4:00 and 3:00 rounds only.</p></section>' : '<p class="foot">Calories per ' + mk.block + " block. Plan: the range from " + mk.target + " at target pace plus " + mk.recovery + ' at recovery pace.</p></section>');
   }
 
   // ---------- tabs ----------

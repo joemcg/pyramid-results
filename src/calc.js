@@ -353,12 +353,14 @@
   }
 
   // Group view of one week: how many machines came in on, above or below plan, and how often set 2 held set 1.
+  // Week 7 rounds have different lengths, so its rounds are not compared (no pairs).
   function sessionSummary(reports) {
     var out = { people: reports.length, on: 0, above: 0, below: 0, machines: 0, held: 0, pairs: 0 };
     reports.forEach(function (r) {
       r.machines.forEach(function (m) {
         if (m.status) { out[m.status]++; out.machines++; }
-        if (m.sets.length >= 2) { out.pairs++; if (m.sets[1].calories >= m.sets[0].calories) out.held++; }
+        var a = m.sets[0], b = m.sets[1];
+        if (b && !(a.plan && b.plan && a.plan.mid !== b.plan.mid)) { out.pairs++; if (b.calories >= a.calories) out.held++; }
       });
     });
     return out;
