@@ -145,14 +145,21 @@ globalThis.PYRAMID = {
         { name: "Lindsay", set: 1, machine: "echo", calories: 45, comment: "", from: "board" },
         { name: "Lindsay", set: 2, machine: "echo", calories: 45, comment: "", from: "board" },
         { name: "Lindsay", set: 1, machine: "row", calories: 63, comment: "", from: "board" },
-        { name: "Lindsay", set: 2, machine: "row", calories: 65, comment: "", from: "board" }
+        { name: "Lindsay", set: 2, machine: "row", calories: 65, comment: "", from: "board" },
+        // From a board photo sent by Joe on 2026-12-28: Joe did week 3 late, after weeks 4 to 6 had passed.
+        { name: "Joe", set: 1, machine: "row", calories: 90, comment: "", from: "board" },
+        { name: "Joe", set: 2, machine: "row", calories: 86, comment: "", from: "board" },
+        { name: "Joe", set: 1, machine: "ski", calories: 73, comment: "", from: "board" },
+        { name: "Joe", set: 2, machine: "ski", calories: 69, comment: "", from: "board" },
+        { name: "Joe", set: 1, machine: "echo", calories: 61, comment: "", from: "board" },
+        { name: "Joe", set: 2, machine: "echo", calories: 58, comment: "", from: "board" }
       ],
       notes: {
         group: [
-          "Week 3 added 30 seconds of target time per machine, and the group absorbed it: 9 of 21 machines on plan, 12 over and none under. Sanna and Lindsay were on plan on everything for the second week running.",
-          "The Ski is still the machine most often over plan: over for 5 of the 7 people who logged, by 7% to 20%. The Row was on plan for 4 of 7.",
-          "Nobody faded. Set 2 matched or beat set 1 on 18 of 21 machines, and the three drops were 1 or 2 calories.",
-          "Where there are pace notes, the extra still comes partly from recovery: Rich's Row recovery of about 800 sits above the 648 to 734 range. Week 4 makes both target pieces 1:30, and weeks 5 and 6 cut recovery, so easy recovery now protects target pace later. Anto, Joe and Joel have not logged week 3."
+          "Week 3 added 30 seconds of target time per machine, and the group absorbed it: 10 of 24 machines on plan, 14 over and none under. Sanna and Lindsay were on plan on everything for the second week running.",
+          "The Ski is still the machine most often over plan: over for 6 of the 8 people who logged, by 7% to 20%. The Row was on plan for 5 of 8.",
+          "Set 2 matched or beat set 1 on 18 of 24 machines. Three of the six drops were 1 or 2 calories; the other three were Joe's, at 3 or 4 calories on each machine.",
+          "Where there are pace notes, the extra still comes partly from recovery: Rich's Row recovery of about 800 sits above the 648 to 734 range. Week 4 makes both target pieces 1:30, and weeks 5 and 6 cut recovery, so easy recovery now protects target pace later. Joe did week 3 late, on 28 December. Anto and Joel have not logged week 3."
         ],
         Jay: "Over plan on all three by a steady 7% to 8% (Echo +8%, Row +7%, Ski +7%), with identical sets on every machine. That is very even pacing. The Echo was exactly on plan in week 2 and is now 8% over. No pace notes this week, so it is not clear whether the extra came from target or recovery.",
         Matt: "Row exactly on plan again (87 and 86 against 82 to 91). The Ski is 20% over, up from 17% in week 2, when Matt noted holding 1000+ target and about 800 recovery against ranges of 876 to 959 and 626 to 709. The Echo moved from on plan to 9% over, which fits finding it easy last week. Sets were steady. The Ski is the one to watch at the week 8 retest.",
@@ -160,7 +167,8 @@ globalThis.PYRAMID = {
         Rich: "Echo on plan again (+3%), with identical sets. Row 13% over: Rich is still at about 1050 target and 800 recovery, both above the ranges (907 to 994 and 648 to 734). Ski 12% over, and set 2 jumped from 57 to 63; Rich said target pace was held a little too high in that round. The Row and Ski paces may undersell Rich; the week 8 retest will tell.",
         Jo: "Over plan on all three: Ski +13%, Echo +11%, Row +20%. The Echo was on plan in week 2 and is now 11% over, even though Jo hates the bike, and it was the only machine where set 2 dropped (49 to 47). That suggests the Echo started a little hot. The Row is 20% over for the second week with identical sets; it was Jo's last machine in the week 1 test, so its pace may have been set low. The week 8 retest will tell.",
         Sanna: "On plan on all three for the second week: Echo -3%, Row +3%, Ski +5%. Sets were near identical. The Ski sits at the very top of the plan (47 and 46 against 42 to 47). Keep the same paces for week 4.",
-        Lindsay: "On plan on all three for the second week: Ski +1%, Echo -1%, Row -2%. Set 2 matched or beat set 1 on every machine. The Row is at the lower end of the plan (63 and 65 against 62 to 69), so there is a little room there. Keep the same paces for week 4."
+        Lindsay: "On plan on all three for the second week: Ski +1%, Echo -1%, Row -2%. Set 2 matched or beat set 1 on every machine. The Row is at the lower end of the plan (63 and 65 against 62 to 69), so there is a little room there. Keep the same paces for week 4.",
+        Joe: "Row on plan (+1%), with both sets inside 83 to 92. Ski 20% over and Echo 17% over, the same two machines that were over in week 2 (+14% and +24%) and week 4 (+13% and +19%). Set 2 dropped by 3 or 4 calories on every machine (90 to 86, 73 to 69, 61 to 58), so set 1 may have started a little hot. Starting the Ski and Echo inside the target range should make set 2 easier to match. The Echo was Joe's last machine in the week 1 test, so its pace may have been set low; the week 8 retest will tell. Done late, on 28 December, and logged from a board photo."
       }
     },
     {
