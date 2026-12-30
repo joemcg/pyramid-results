@@ -156,10 +156,12 @@ test("week 6 of 2026-12-26 (Sheet): four people, Jay on plan everywhere", () => 
   assert.deepEqual(C.sessionSummary(reports), { people: 4, on: 8, above: 3, below: 1, machines: 12, held: 8, pairs: 12 });
 });
 
-test("week 7 of 2026-12-28 (Sheet): Jay under plan on all three; rounds of different lengths are not compared", () => {
+test("week 7 of 2026-12-30 (Sheet): six people, Julie and Rich on plan everywhere, Jay under on all three; rounds of different lengths are not compared", () => {
   const s = DATA.sessions.find((x) => x.week === 7);
   const reports = DATA.people.map((p) => C.sessionReport(p, 7, s.rows)).filter(Boolean);
-  assert.deepEqual(reports.map((r) => r.name), ["Jay"]);
-  assert.deepEqual(reports[0].machines.map((m) => m.sets[2].plan), [null, null, null]);
-  assert.deepEqual(C.sessionSummary(reports), { people: 1, on: 0, above: 0, below: 3, machines: 3, held: 0, pairs: 0 });
+  assert.deepEqual(reports.map((r) => r.name).sort(), ["Jay", "Jo", "Joe", "Julie", "Matt", "Rich"]);
+  for (const n of ["Julie", "Rich"]) assert.deepEqual(reports.find((r) => r.name === n).machines.map((m) => m.status), ["on", "on", "on"], n);
+  assert.deepEqual(reports.find((r) => r.name === "Jay").machines.map((m) => m.status), ["below", "below", "below"]);
+  for (const r of reports) assert.deepEqual(r.machines.map((m) => m.sets[2].plan), [null, null, null], r.name);
+  assert.deepEqual(C.sessionSummary(reports), { people: 6, on: 10, above: 2, below: 6, machines: 18, held: 0, pairs: 0 });
 });
